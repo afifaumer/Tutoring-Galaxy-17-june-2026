@@ -1,12 +1,40 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, MessageCircle } from "lucide-react";
+import { X } from "lucide-react";
 import { useCountry } from "@/contexts/CountryContext";
 
 export default function WhatsAppBubble() {
   const [open, setOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const { country } = useCountry();
+
+  useEffect(() => {
+    if (sessionStorage.getItem("wa_bubble_shown")) return;
+
+    let triggered = false;
+
+    const trigger = () => {
+      if (triggered) return;
+      triggered = true;
+      sessionStorage.setItem("wa_bubble_shown", "1");
+      setOpen(true);
+    };
+
+    const timer = setTimeout(trigger, 30000);
+
+    const handleScroll = () => {
+      const scrolled = window.scrollY + window.innerHeight;
+      const total = document.documentElement.scrollHeight;
+      if (scrolled / total >= 0.6) trigger();
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   if (dismissed) return null;
 

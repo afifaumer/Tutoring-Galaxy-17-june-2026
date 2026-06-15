@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import {
   ArrowRight, Star, Trophy, Brain, Target, TrendingUp, Users,
   BookOpen, ChevronRight, GraduationCap, Sparkles,
@@ -145,9 +146,25 @@ const HOW_IT_WORKS = [
 
 export default function Home() {
   const { openBooking } = useBooking();
+  const [, navigate] = useLocation();
   const { data: featuredTutors, isLoading: loadingTutors } = useGetFeaturedTutors();
   const { data: leaderboard, isLoading: loadingLeaderboard } = useGetLeaderboard({ country: "Pakistan", limit: 5 });
   const { data: stats } = useGetPlatformStats();
+
+  const [searchSubject, setSearchSubject] = useState("");
+  const [searchCurriculum, setSearchCurriculum] = useState("");
+  const [searchGrade, setSearchGrade] = useState("");
+  const [searchCountry, setSearchCountry] = useState("");
+
+  const handleTutorSearch = () => {
+    const params = new URLSearchParams();
+    if (searchSubject) params.set("subject", searchSubject);
+    if (searchCurriculum) params.set("curriculum", searchCurriculum);
+    if (searchGrade) params.set("grade", searchGrade);
+    if (searchCountry) params.set("country", searchCountry);
+    const qs = params.toString();
+    navigate(qs ? `/tutors?${qs}` : "/tutors");
+  };
 
   return (
     <div className="w-full">
@@ -274,27 +291,55 @@ export default function Home() {
           <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-8 -mt-16 relative z-20">
             <h2 className="text-lg font-bold text-primary mb-4">Find the Perfect Tutor</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <select className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <select
+                value={searchSubject}
+                onChange={(e) => setSearchSubject(e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
                 <option value="">Subject (e.g. Maths)</option>
-                {["Mathematics", "Physics", "Chemistry", "Biology", "English", "Economics"].map(c => <option key={c}>{c}</option>)}
+                {["Mathematics", "Physics", "Chemistry", "Biology", "English", "Economics"].map(c => <option key={c} value={c}>{c}</option>)}
               </select>
-              <select className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <select
+                value={searchCurriculum}
+                onChange={(e) => setSearchCurriculum(e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
                 <option value="">Curriculum</option>
-                {["O Level", "A Level", "IGCSE", "IB", "Matric", "FSc", "GCSE", "HSC", "VCE"].map(c => <option key={c}>{c}</option>)}
+                {["O Level", "A Level", "IGCSE", "IB", "Matric", "FSc", "GCSE", "HSC", "VCE"].map(c => <option key={c} value={c}>{c}</option>)}
               </select>
-              <select className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <select
+                value={searchGrade}
+                onChange={(e) => setSearchGrade(e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
                 <option value="">Grade / Level</option>
-                {["Primary", "Middle School", "O Level / GCSE", "A Level", "University"].map(c => <option key={c}>{c}</option>)}
+                {["Primary", "Middle School", "O Level / GCSE", "A Level", "University"].map(c => <option key={c} value={c}>{c}</option>)}
               </select>
-              <select className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <select
+                value={searchCountry}
+                onChange={(e) => setSearchCountry(e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-600 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary/20"
+              >
                 <option value="">Country</option>
-                {["Pakistan", "UAE", "UK", "Australia"].map(c => <option key={c}>{c}</option>)}
+                {["Pakistan", "UAE", "UK", "Australia"].map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
-            <div className="mt-4">
-              <Button asChild className="bg-primary text-white hover:bg-primary/90 rounded-xl px-8 h-11 font-semibold">
-                <Link href="/tutors">Find My Tutor <ArrowRight className="ml-2 w-4 h-4" /></Link>
+            <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+              <Button onClick={handleTutorSearch} className="bg-primary text-white hover:bg-primary/90 rounded-xl px-8 h-11 font-semibold">
+                Find My Tutor <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
+              <a
+                href={`https://wa.me/923340917037?text=${encodeURIComponent("Hi! I need help finding a tutor. Can you assist me?")}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm text-[#25D366] font-semibold hover:underline flex items-center gap-1.5"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                  <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.116 1.529 5.845L.057 23.428a.5.5 0 0 0 .514.572l5.701-1.447A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.6a9.578 9.578 0 0 1-4.9-1.349l-.351-.208-3.634.922.961-3.519-.229-.362A9.554 9.554 0 0 1 2.4 12c0-5.292 4.308-9.6 9.6-9.6s9.6 4.308 9.6 9.6-4.308 9.6-9.6 9.6z"/>
+                </svg>
+                Can't find your subject? Ask us on WhatsApp
+              </a>
             </div>
           </div>
         </div>
