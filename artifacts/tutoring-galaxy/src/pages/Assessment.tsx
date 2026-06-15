@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import SEO from "@/components/SEO";
 import {
   RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
   ResponsiveContainer,
@@ -228,6 +229,11 @@ export default function Assessment() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO
+        title="Free AI Star Finder Assessment — Discover Your Potential"
+        description="Take our free AI-powered Star Finder Assessment. Discover your Growing Stars Score (GSS), identify academic strengths and gaps, and receive a personalised learning roadmap."
+        canonical="/assessment"
+      />
       <AnimatePresence mode="wait">
         {/* ── INTRO ── */}
         {step === 0 && (

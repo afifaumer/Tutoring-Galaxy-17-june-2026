@@ -6,6 +6,7 @@ import { useListTutors } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
 import { useBooking } from "@/contexts/BookingContext";
+import SEO from "@/components/SEO";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -30,6 +31,11 @@ export default function Tutors() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO
+        title="Find an Expert Tutor — O Level, A Level, IGCSE & More"
+        description="Browse 100+ expert tutors specialising in O Level, A Level, IGCSE, IB, Matric, FSc, MDCAT and more. Filter by subject, curriculum, grade and country. Book your free trial today."
+        canonical="/tutors"
+      />
       {/* Header */}
       <div className="bg-primary text-white py-16">
         <div className="container mx-auto px-4">

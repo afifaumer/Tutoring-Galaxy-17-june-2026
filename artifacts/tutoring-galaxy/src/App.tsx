@@ -17,6 +17,8 @@ import ParentDashboard from "@/pages/ParentDashboard";
 import AdminPanel from "@/pages/AdminPanel";
 import SubjectPage from "@/pages/SubjectPage";
 import Pricing from "@/pages/Pricing";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 import { BookingProvider } from "@/contexts/BookingContext";
 import { CountryProvider } from "@/contexts/CountryContext";
 
@@ -46,6 +48,8 @@ function Router() {
         <Route path="/admin" component={AdminPanel} />
         <Route path="/subjects/:subject" component={SubjectPage} />
         <Route path="/pricing" component={Pricing} />
+        <Route path="/privacy" component={PrivacyPolicy} />
+        <Route path="/terms" component={TermsOfService} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

@@ -5,6 +5,7 @@ import { useGetTutor, getGetTutorQueryKey } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link, useParams } from "wouter";
 import { useBooking } from "@/contexts/BookingContext";
+import SEO from "@/components/SEO";
 
 export default function TutorProfile() {
   const { openBooking } = useBooking();
@@ -44,6 +45,11 @@ export default function TutorProfile() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO
+        title={`${tutor.name} — Expert ${tutor.subjects[0] ?? "Tutor"}`}
+        description={`Book a free trial with ${tutor.name}, expert tutor in ${tutor.subjects.slice(0, 2).join(" and ")}. ${tutor.experience}+ years experience. Rated ${tutor.rating}/5 by students in ${tutor.country}.`}
+        canonical={`/tutors/${slug}`}
+      />
       <div className="bg-primary text-white py-8">
         <div className="container mx-auto px-4">
           <Link href="/tutors" className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm mb-6 transition-colors">

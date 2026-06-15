@@ -5,6 +5,7 @@ import { Star, Trophy, ArrowRight } from "lucide-react";
 import { useGetLeaderboard, getGetLeaderboardQueryKey } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
+import SEO from "@/components/SEO";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -32,6 +33,11 @@ export default function Leaderboard() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO
+        title="Regional Student Leaderboard — Top Students in Pakistan, UAE, UK & Australia"
+        description="See the top-ranked students on the Tutoring Galaxy leaderboard. Compete with the best across Pakistan, UAE, UK and Australia. Earn your Star Award and scholarship recognition."
+        canonical="/leaderboard"
+      />
       {/* Header */}
       <div className="bg-primary text-white py-16">
         <div className="container mx-auto px-4 text-center">

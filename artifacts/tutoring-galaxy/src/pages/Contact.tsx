@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { MessageCircle, Phone, Mail, MapPin, CheckCircle2 } from "lucide-react";
 import { useSubmitLead } from "@workspace/api-client-react";
+import SEO from "@/components/SEO";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
@@ -24,6 +25,11 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen">
+      <SEO
+        title="Contact Us — Book a Free Trial or Get Help"
+        description="Get in touch with Tutoring Galaxy. Book a free trial class, find an expert tutor, or chat with us on WhatsApp. Serving students in Pakistan, UAE, UK and Australia."
+        canonical="/contact"
+      />
       {/* Header */}
       <section className="bg-primary text-white py-16">
         <div className="container mx-auto px-4 text-center">

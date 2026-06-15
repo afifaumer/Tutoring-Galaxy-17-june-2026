@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, MessageCircle, MapPin } from "lucide-react";
 import { Link, useParams } from "wouter";
+import SEO from "@/components/SEO";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
@@ -106,6 +107,11 @@ export default function RegionPage() {
 
   return (
     <div className="min-h-screen">
+      <SEO
+        title={`${data.name} Tutoring — Expert Home & Online Tutors`}
+        description={`Expert home and online tutors in ${data.name}. Covering ${data.curricula.slice(0, 3).join(", ")} and more. Serving ${data.cities.slice(0, 3).join(", ")}.`}
+        canonical={`/regions/${region}`}
+      />
       {/* Hero */}
       <section className="bg-primary text-white py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 25px 25px, white 2%, transparent 0%)", backgroundSize: "80px 80px" }} />

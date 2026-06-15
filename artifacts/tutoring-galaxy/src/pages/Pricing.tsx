@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import SEO from "@/components/SEO";
 import {
   CheckCircle2, X, ArrowRight, Star, Zap, Home, Crown,
   ChevronDown, MessageCircle, Shield, Clock, Users, Award
@@ -183,6 +184,11 @@ export default function Pricing() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title="Tutoring Prices & Plans — Online & Home Tutoring"
+        description="Flexible tutoring plans across Pakistan, UAE, UK and Australia. Online from PKR 2,500 / AED 150 / £32 per session. First session is completely free. No commitment required."
+        canonical="/pricing"
+      />
       {/* Hero */}
       <section className="bg-primary text-white pt-20 pb-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 25px 25px, white 2%, transparent 0%)", backgroundSize: "60px 60px" }} />

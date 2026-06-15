@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import SEO from "@/components/SEO";
 import {
   ArrowRight, CheckCircle2, BookOpen, Brain, Target, TrendingUp,
   Star, Users, Award, ChevronRight, Calculator, FlaskConical,
@@ -314,6 +315,11 @@ export default function SubjectPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO
+        title={`${data.name} Tutors — O Level, A Level, IGCSE & More`}
+        description={`${data.description.slice(0, 140)} Book a free trial with an expert ${data.name} tutor today.`}
+        canonical={`/subjects/${subject}`}
+      />
       {/* Hero */}
       <section className="bg-primary text-white py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 25px 25px, white 2%, transparent 0%)", backgroundSize: "60px 60px" }} />

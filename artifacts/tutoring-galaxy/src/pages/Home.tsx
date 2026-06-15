@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import SEO from "@/components/SEO";
 import {
   ArrowRight, Star, Trophy, Brain, Target, TrendingUp, Users,
   BookOpen, ChevronRight, GraduationCap, Sparkles,
@@ -143,6 +144,62 @@ const HOW_IT_WORKS = [
   { step: 6, title: "Earn & Shine", desc: "Rank, earn awards & scholarships", icon: Trophy },
 ];
 
+const HOME_SCHEMA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Tutoring Galaxy",
+    "url": "https://tutoringgalaxy.com",
+    "logo": "https://tutoringgalaxy.com/favicon.svg",
+    "description": "Premium home and online tutoring across Pakistan, UAE, UK, and Australia. Expert tutors for O Level, A Level, IGCSE, IB, and more.",
+    "telephone": "+923340917037",
+    "email": "hello@tutoringgalaxy.com",
+    "areaServed": ["Pakistan", "United Arab Emirates", "United Kingdom", "Australia"],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "1250",
+      "bestRating": "5",
+      "worstRating": "1",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What subjects does Tutoring Galaxy offer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We offer expert tutoring in Mathematics, Physics, Chemistry, Biology, English, Economics, Computer Science, and more — including MDCAT and ECAT preparation." },
+      },
+      {
+        "@type": "Question",
+        "name": "Which countries does Tutoring Galaxy serve?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We serve students in Pakistan (Lahore, Karachi, Islamabad), UAE (Dubai, Abu Dhabi), United Kingdom (London, Manchester), and Australia (Sydney, Melbourne)." },
+      },
+      {
+        "@type": "Question",
+        "name": "How does the free trial class work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Book a free trial through our website or WhatsApp. We match you with an expert tutor based on your subject, curriculum, and location. The first session is completely free with no commitment required." },
+      },
+      {
+        "@type": "Question",
+        "name": "What is the AI Star Finder Assessment?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Our AI-powered adaptive assessment evaluates academic performance, critical thinking, consistency, creativity, and communication. It generates a personalised Growing Stars Score (GSS) and a detailed learning roadmap." },
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer both home tutoring and online tutoring?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We offer home tutoring (tutor visits your home) and online tutoring via live video call with digital whiteboard and screen sharing. Home tutoring is available in major cities across Pakistan and UAE." },
+      },
+      {
+        "@type": "Question",
+        "name": "Which curricula do your tutors cover?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Our tutors specialise in O Level, A Level, IGCSE, IB, Matric, FSc, GED, GCSE, HSC, VCE, and university-level subjects across Pakistan, UAE, UK, and Australia." },
+      },
+    ],
+  },
+];
 
 export default function Home() {
   const { openBooking } = useBooking();
@@ -168,6 +225,12 @@ export default function Home() {
 
   return (
     <div className="w-full">
+      <SEO
+        title="Premium Home & Online Tutoring — Pakistan, UAE, UK & Australia"
+        description="Expert home and online tutors for O Level, A Level, IGCSE, IB, Matric, FSc, MDCAT & more. AI-powered assessments, personalised learning plans and a 95% success rate. Book a free trial class today."
+        canonical="/"
+        schema={HOME_SCHEMA}
+      />
       {/* ─── HERO ─── */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground pt-16 pb-24 md:pt-24 md:pb-36">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 25px 25px, white 2%, transparent 0%), radial-gradient(circle at 75px 75px, white 2%, transparent 0%)", backgroundSize: "100px 100px" }} />

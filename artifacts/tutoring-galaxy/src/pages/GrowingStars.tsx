@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, Star, Trophy, TrendingUp, Users, BookOpen, Award, CheckCircle2, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
+import SEO from "@/components/SEO";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
@@ -47,6 +48,11 @@ const PLANS = [
 export default function GrowingStars() {
   return (
     <div className="min-h-screen">
+      <SEO
+        title="Growing Stars Program — Track Progress & Earn Awards"
+        description="Join the Growing Stars Program for monthly AI assessments, personalised learning plans, dedicated tutor support and a chance to earn Diamond, Gold, Silver and Bronze Star awards."
+        canonical="/growing-stars"
+      />
       {/* Hero */}
       <section className="bg-primary text-white py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 25px 25px, white 2%, transparent 0%)", backgroundSize: "80px 80px" }} />

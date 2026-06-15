@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, Star, Globe2, Users, Award, CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
+import SEO from "@/components/SEO";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
@@ -11,6 +12,11 @@ const fadeUp = {
 export default function About() {
   return (
     <div className="min-h-screen">
+      <SEO
+        title="About Us — Our Story & Mission"
+        description="Learn how Tutoring Galaxy is helping 50,000+ students across Pakistan, UAE, UK and Australia achieve academic excellence through expert tutors and AI-powered personalised learning."
+        canonical="/about"
+      />
       {/* Hero */}
       <section className="bg-primary text-white py-20">
         <div className="container mx-auto px-4">
