@@ -1,0 +1,451 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Tutoring Galaxy API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: tutors
+    description: Tutor profiles and directory
+  - name: leads
+    description: Lead capture and contact forms
+  - name: assessments
+    description: Star Finder AI assessments
+  - name: leaderboard
+    description: Growing Stars leaderboards
+  - name: stats
+    description: Platform statistics
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /tutors:
+    get:
+      operationId: listTutors
+      tags: [tutors]
+      summary: List tutors with optional filters
+      parameters:
+        - name: subject
+          in: query
+          schema:
+            type: string
+        - name: curriculum
+          in: query
+          schema:
+            type: string
+        - name: country
+          in: query
+          schema:
+            type: string
+        - name: grade
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of tutors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tutor"
+    post:
+      operationId: createTutor
+      tags: [tutors]
+      summary: Create a tutor (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TutorInput"
+      responses:
+        "201":
+          description: Created tutor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tutor"
+
+  /tutors/{slug}:
+    get:
+      operationId: getTutor
+      tags: [tutors]
+      summary: Get tutor profile by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Tutor profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tutor"
+        "404":
+          description: Not found
+
+  /tutors/featured:
+    get:
+      operationId: getFeaturedTutors
+      tags: [tutors]
+      summary: Get featured tutors for homepage
+      responses:
+        "200":
+          description: Featured tutors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tutor"
+
+  /leads:
+    post:
+      operationId: submitLead
+      tags: [leads]
+      summary: Submit a lead / contact inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Lead submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+
+  /assessments:
+    post:
+      operationId: submitAssessment
+      tags: [assessments]
+      summary: Submit an AI assessment result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssessmentInput"
+      responses:
+        "201":
+          description: Assessment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assessment"
+
+  /assessments/{id}:
+    get:
+      operationId: getAssessment
+      tags: [assessments]
+      summary: Get assessment report by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Assessment report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assessment"
+
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [leaderboard]
+      summary: Get regional leaderboard
+      parameters:
+        - name: region
+          in: query
+          schema:
+            type: string
+          description: Filter by region (e.g. Lahore, Karachi)
+        - name: country
+          in: query
+          schema:
+            type: string
+          description: Filter by country (e.g. Pakistan, UAE)
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Leaderboard entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+  /stats:
+    get:
+      operationId: getPlatformStats
+      tags: [stats]
+      summary: Get platform-wide statistics for homepage
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Tutor:
+      type: object
+      required: [id, name, slug, subjects, experience, rating, country, bio, qualification]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        photo:
+          type: ["string", "null"]
+        bio:
+          type: string
+        qualification:
+          type: string
+        subjects:
+          type: array
+          items:
+            type: string
+        curriculum:
+          type: array
+          items:
+            type: string
+        experience:
+          type: integer
+          description: Years of experience
+        rating:
+          type: number
+          description: Average rating out of 5
+        reviewCount:
+          type: integer
+        country:
+          type: string
+        city:
+          type: ["string", "null"]
+        availability:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+
+    TutorInput:
+      type: object
+      required: [name, slug, subjects, experience, rating, country, bio, qualification]
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        photo:
+          type: ["string", "null"]
+        bio:
+          type: string
+        qualification:
+          type: string
+        subjects:
+          type: array
+          items:
+            type: string
+        curriculum:
+          type: array
+          items:
+            type: string
+        experience:
+          type: integer
+        rating:
+          type: number
+        country:
+          type: string
+        city:
+          type: ["string", "null"]
+        availability:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+
+    Lead:
+      type: object
+      required: [id, name, email, source]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        source:
+          type: string
+        assessmentScore:
+          type: ["number", "null"]
+        message:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    LeadInput:
+      type: object
+      required: [name, email, source]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        source:
+          type: string
+        assessmentScore:
+          type: ["number", "null"]
+        message:
+          type: ["string", "null"]
+
+    Assessment:
+      type: object
+      required: [id, studentName, email, gssScore, academicScore, criticalThinkingScore, consistencyScore, creativityScore, communicationScore]
+      properties:
+        id:
+          type: integer
+        studentName:
+          type: string
+        email:
+          type: string
+        gssScore:
+          type: number
+          description: Growing Stars Score (0-100)
+        academicScore:
+          type: number
+        criticalThinkingScore:
+          type: number
+        consistencyScore:
+          type: number
+        creativityScore:
+          type: number
+        communicationScore:
+          type: number
+        careerRecommendations:
+          type: array
+          items:
+            type: string
+        starRating:
+          type: string
+          description: Diamond, Gold, Silver, Bronze
+        regionalRank:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    AssessmentInput:
+      type: object
+      required: [studentName, email, gssScore, academicScore, criticalThinkingScore, consistencyScore, creativityScore, communicationScore]
+      properties:
+        studentName:
+          type: string
+        email:
+          type: string
+        gssScore:
+          type: number
+        academicScore:
+          type: number
+        criticalThinkingScore:
+          type: number
+        consistencyScore:
+          type: number
+        creativityScore:
+          type: number
+        communicationScore:
+          type: number
+        careerRecommendations:
+          type: array
+          items:
+            type: string
+        starRating:
+          type: string
+        regionalRank:
+          type: ["string", "null"]
+
+    LeaderboardEntry:
+      type: object
+      required: [rank, studentName, gssScore, starRating, region, country]
+      properties:
+        rank:
+          type: integer
+        studentName:
+          type: string
+        grade:
+          type: ["string", "null"]
+        gssScore:
+          type: number
+        starRating:
+          type: string
+        region:
+          type: string
+        country:
+          type: string
+        avatarUrl:
+          type: ["string", "null"]
+
+    PlatformStats:
+      type: object
+      required: [studentsAssessed, expertTutors, countries, successRate, schoolsPartners, regions]
+      properties:
+        studentsAssessed:
+          type: integer
+        expertTutors:
+          type: integer
+        countries:
+          type: integer
+        successRate:
+          type: number
+        schoolsPartners:
+          type: integer
+        regions:
+          type: integer

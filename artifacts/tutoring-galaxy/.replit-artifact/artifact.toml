@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Tutoring Galaxy"
+version = "1.0.0"
+id = "artifacts/tutoring-galaxy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22208
+
+[services.development]
+run = "pnpm --filter @workspace/tutoring-galaxy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tutoring-galaxy", "run", "build" ]
+publicDir = "artifacts/tutoring-galaxy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22208"
+BASE_PATH = "/"

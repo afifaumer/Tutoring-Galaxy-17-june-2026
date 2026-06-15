@@ -1,0 +1,390 @@
+# Tutoring Galaxy Landing Page Redesign & Integration
+
+I want you to redesign and implement the attached landing page image into my existing Tutoring Galaxy website.
+
+IMPORTANT:
+
+* Use the attached image as the visual design reference.
+* Do NOT create a static mockup.
+* Convert the design into a fully functional, production-ready React application.
+* Preserve all existing Tutoring Galaxy functionality.
+* Preserve all existing SEO content.
+* Preserve all routing and page structure.
+* Build responsive layouts for desktop, tablet, and mobile.
+
+## Brand
+
+Platform Name: Tutoring Galaxy
+
+Tagline:
+"Where Every Student Shines"
+
+Primary Colors:
+
+* Deep Navy Blue (#071A52)
+* Gold (#F4C542)
+* White (#FFFFFF)
+
+Style:
+
+* Premium
+* Modern EdTech
+* International
+* Trustworthy
+* AI-powered learning platform
+
+---
+
+# Core Objective
+
+Merge two systems into one ecosystem:
+
+## Existing Tutoring Galaxy
+
+Keep:
+
+* Home Page
+* About Page
+* Contact Page
+* Services Pages
+* Tutor Application Page
+* International Pages
+* Country-specific offerings
+* Student Success Stories
+* WhatsApp Lead Generation
+* SEO content
+
+## Star Finder Platform
+
+Keep:
+
+* AI Assessment
+* Growing Stars Score (GSS)
+* Parent Dashboard
+* Assessment Reports
+* Progress Tracking
+* Career Recommendations
+* Leaderboards
+
+---
+
+# Landing Page Sections
+
+## Hero Section
+
+Create a premium hero section matching the attached design.
+
+Left Side:
+
+Headline:
+
+"Premium Home & Online Tutoring That Delivers Real Results"
+
+Subheadline:
+
+"Expert tutors. Personalized learning. Proven results."
+
+CTA Buttons:
+
+1. Start Star Finder AI Assessment
+2. Book Free Trial Class
+
+Statistics:
+
+* 50,000+ Students
+* 100+ Expert Tutors
+* 4 Countries
+* 95% Success Rate
+
+Curriculum Tags:
+
+* O Level
+* A Level
+* IGCSE
+* IB
+* GED
+* MDCAT
+* ECAT
+* Matric
+* FSC
+
+Right Side:
+
+Student image with floating cards:
+
+* GSS Score
+* Career Match
+* Academic Improvement
+* Global Rank
+
+Use subtle animations.
+
+---
+
+## Tutor Search Bar
+
+Create a search component with:
+
+* Subject
+* Curriculum
+* Grade
+* Country
+
+Button:
+
+"Find My Tutor"
+
+Results should connect to Tutor Directory.
+
+---
+
+## Services Section
+
+Cards:
+
+* Home Tutoring
+* Online Tutoring
+* Exam Preparation
+* Academic Support
+* Star Finder AI
+* Growing Stars Program
+
+Each card should link to dedicated pages.
+
+---
+
+## Regions Section
+
+Country cards:
+
+Pakistan
+UAE
+United Kingdom
+Australia
+
+Each card should link to a dedicated landing page.
+
+---
+
+## Student Success Stories
+
+Create measurable success stories:
+
+Before:
+Grade D
+
+After:
+Grade A*
+
+Tutor:
+Sir Sheraz
+
+Duration:
+8 Weeks
+
+Add multiple examples.
+
+---
+
+## Reviews Section
+
+Integrate:
+
+* Google Reviews
+* Parent Testimonials
+* Student Testimonials
+
+Show average rating.
+
+---
+
+# Star Finder Funnel
+
+Create this flow:
+
+Student
+→ Assessment
+→ AI Report
+→ Recommended Tutors
+→ Free Trial
+→ Enrollment
+→ Growing Stars Program
+
+---
+
+# Tutor Recommendation Engine
+
+After AI Assessment:
+
+Display:
+
+Recommended Tutors
+
+Each tutor card must contain:
+
+* Photo
+* Name
+* Subjects
+* Qualification
+* Experience
+* Rating
+* Availability
+* Book Trial Button
+
+Example:
+
+Sir Sheraz
+
+Business
+Economics
+
+10+ Years Experience
+
+Book Free Trial
+
+---
+
+# Growing Stars Program
+
+Dedicated section.
+
+Features:
+
+* Monthly Reassessment
+* Progress Tracking
+* Tutor Support
+* Parent Reports
+* Career Guidance
+* Learning Roadmap
+
+Subscription-based model.
+
+---
+
+# Tutor Directory
+
+Create:
+
+/tutors
+
+Individual pages:
+
+/tutors/sir-sheraz
+/tutors/maths-expert
+/tutors/physics-specialist
+
+Each profile should include:
+
+* Photo
+* Bio
+* Qualifications
+* Subjects
+* Experience
+* Reviews
+* Availability Calendar
+* Trial Booking Form
+
+---
+
+# Tech Stack
+
+Use:
+
+* React
+* Vite
+* Tailwind CSS
+* React Router
+* Supabase
+* Cloudflare
+* Google Analytics 4
+
+Avoid:
+
+* CDN React
+* Babel in browser
+* LocalStorage for critical data
+
+---
+
+# Database Schema
+
+Students
+
+* id
+* name
+* email
+* phone
+
+Assessments
+
+* student_id
+* gss
+* scores
+* report
+
+Tutors
+
+* name
+* subjects
+* experience
+* availability
+
+Leads
+
+* source
+* country
+* assessment_score
+
+---
+
+# SEO Requirements
+
+Implement:
+
+* Meta Titles
+* Meta Descriptions
+* Open Graph
+* Structured Data
+* FAQ Schema
+* Tutor Schema
+* Country Pages
+
+Optimize for:
+
+* Home Tutor Pakistan
+* Online Tutor UAE
+* IGCSE Tutors
+* O Level Tutors
+* A Level Tutors
+* IB Tutors
+* GED Tutors
+
+---
+
+# Performance Requirements
+
+Target:
+
+* Lighthouse 95+
+* Mobile First
+* Lazy Loading
+* WebP Images
+* Code Splitting
+* SEO Optimized
+
+---
+
+# Deliverables
+
+Generate:
+
+1. Full React project structure
+2. Production-ready components
+3. Responsive layouts
+4. Supabase integration
+5. Routing structure
+6. Database setup
+7. SEO implementation
+8. Reusable UI components
+
+Use the attached landing page image as the visual reference while preserving all existing Tutoring Galaxy functionality.

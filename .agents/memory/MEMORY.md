@@ -1,0 +1,2 @@
+- [Tutoring Galaxy stack](tutoring-galaxy-stack.md) — full EdTech site: React+Vite frontend, Express API, Drizzle+Postgres, Orval codegen, all running.
+- [Recharts duplicate key warning](recharts-key-warning.md) — Recharts v3 emits false duplicate-key warnings internally; not a real bug, do not chase it.
