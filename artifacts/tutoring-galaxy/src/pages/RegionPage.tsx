@@ -357,10 +357,21 @@ export default function RegionPage() {
             <Button asChild size="lg" className="bg-primary text-white hover:bg-primary/90 rounded-full px-10">
               <Link href="/tutors">Browse Tutors <ArrowRight className="ml-2 w-5 h-5" /></Link>
             </Button>
+            <a
+              href={`https://wa.me/923340917037?text=${encodeURIComponent(`Hi, I'm looking for a home tutor in ${data.name}.`)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-semibold rounded-full px-10 h-11 text-base hover:bg-[#1ebe5d] transition-colors"
+            >
+              <MessageCircle className="w-5 h-5" /> WhatsApp Us Now
+            </a>
             <Button asChild size="lg" variant="outline" className="border-primary text-primary rounded-full px-10">
               <Link href="/contact">Contact Us</Link>
             </Button>
           </div>
+          {region === "pakistan" && (
+            <p className="text-xs text-muted-foreground mt-4">We reply within 1 hour · First session is free · No commitment required</p>
+          )}
         </div>
       </section>
     </div>
