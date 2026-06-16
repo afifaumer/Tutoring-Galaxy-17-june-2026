@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, MessageCircle, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, MapPin, Facebook, Instagram } from "lucide-react";
 import { Link, useParams } from "wouter";
 import SEO from "@/components/SEO";
 
@@ -342,6 +342,17 @@ export default function RegionPage() {
                   className="flex items-center justify-center gap-2 w-full border border-white/20 text-white rounded-xl py-2.5 text-sm font-semibold hover:bg-white/10 transition-colors">
                   <MessageCircle className="w-4 h-4" /> WhatsApp Us
                 </a>
+                <div className="flex items-center justify-center gap-3 mt-4 pt-4 border-t border-white/10">
+                  <a href="https://facebook.com/tutoringalaxy" target="_blank" rel="noreferrer"
+                    className="flex items-center gap-1.5 text-white/60 hover:text-white text-xs transition-colors">
+                    <Facebook className="w-4 h-4" /> Facebook
+                  </a>
+                  <span className="text-white/20">·</span>
+                  <a href="https://instagram.com/tutoringgalaxy" target="_blank" rel="noreferrer"
+                    className="flex items-center gap-1.5 text-white/60 hover:text-white text-xs transition-colors">
+                    <Instagram className="w-4 h-4" /> Instagram
+                  </a>
+                </div>
               </div>
             </div>
           </div>
