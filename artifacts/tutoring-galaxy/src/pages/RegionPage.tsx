@@ -19,6 +19,8 @@ const REGION_DATA: Record<string, {
   features: string[];
   subjects: string[];
   color: string;
+  islamabadAreas?: string[];
+  islamabadSchools?: string[];
 }> = {
   pakistan: {
     name: "Pakistan",
@@ -36,6 +38,24 @@ const REGION_DATA: Record<string, {
     ],
     subjects: ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Urdu", "Economics", "Accounting", "Computer Science"],
     color: "emerald",
+    islamabadAreas: [
+      "F-6", "F-7", "F-8", "F-10", "F-11",
+      "G-9", "G-10", "G-11",
+      "E-7", "I-8", "I-9",
+      "DHA Phase 1 & 2", "Bahria Town", "Margalla Town",
+    ],
+    islamabadSchools: [
+      "Roots Millennium Schools",
+      "Beaconhouse School System",
+      "The City School",
+      "Froebel's International School",
+      "Headstart School",
+      "Army Public School (APS)",
+      "FG Public Schools",
+      "Fazaia Inter College",
+      "PAF Chapter Schools",
+      "Islamabad Model Colleges",
+    ],
   },
   uae: {
     name: "UAE",
@@ -90,6 +110,38 @@ const REGION_DATA: Record<string, {
   },
 };
 
+const ISLAMABAD_FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which areas of Islamabad do you offer home tutoring in?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We provide home tutoring across all major Islamabad sectors including F-6, F-7, F-8, F-10, F-11, G-9, G-10, G-11, E-7, I-8, I-9, DHA Phase 1 & 2, Bahria Town, and Margalla Town. Online tutoring is available to all Islamabad students regardless of location." },
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer MDCAT preparation tutoring for Islamabad students?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. We have dedicated MDCAT specialist tutors based in Islamabad who cover the full PMC syllabus — Biology, Chemistry, Physics, and English. Our tutors are familiar with Islamabad test centre schedules and PMC registration requirements." },
+    },
+    {
+      "@type": "Question",
+      "name": "What are typical home tutor rates in Islamabad?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Home tutor rates in Islamabad typically range from PKR 3,000 to PKR 8,000 per session depending on the subject, curriculum level (Matric, O Level, A Level), and tutor experience. Your first trial session is completely free with no commitment required." },
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get an O Level or A Level tutor in Islamabad?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. We have Cambridge-certified O Level and A Level tutors available for home sessions across all major Islamabad sectors. Our tutors cover the full Cambridge International syllabus for subjects including Mathematics, Physics, Chemistry, Biology, English, and Economics." },
+    },
+    {
+      "@type": "Question",
+      "name": "Which Islamabad schools do your tutors specialise in supporting?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Our Islamabad tutors regularly support students from Roots Millennium Schools, Beaconhouse, The City School, Froebel's International, Headstart School, Army Public School (APS), FG Public Schools, Fazaia Inter College, and Islamabad Model Colleges." },
+    },
+  ],
+};
+
 export default function RegionPage() {
   const { region } = useParams<{ region: string }>();
   const data = REGION_DATA[region?.toLowerCase() ?? ""];
@@ -108,9 +160,10 @@ export default function RegionPage() {
   return (
     <div className="min-h-screen">
       <SEO
-        title={`${data.name} Tutoring — Expert Home & Online Tutors`}
-        description={`Expert home and online tutors in ${data.name}. Covering ${data.curricula.slice(0, 3).join(", ")} and more. Serving ${data.cities.slice(0, 3).join(", ")}.`}
+        title={region === "pakistan" ? "Home Tutor in Islamabad, Lahore & Karachi — O Level, MDCAT & Matric" : `${data.name} Tutoring — Expert Home & Online Tutors`}
+        description={region === "pakistan" ? "Expert home tutors across Islamabad (F-6, F-7, F-8, DHA, Bahria Town), Lahore and Karachi. O Level, A Level, Matric, FSc, MDCAT & ECAT specialists. First trial session free." : `Expert home and online tutors in ${data.name}. Covering ${data.curricula.slice(0, 3).join(", ")} and more. Serving ${data.cities.slice(0, 3).join(", ")}.`}
         canonical={`/regions/${region}`}
+        schema={region === "pakistan" ? [ISLAMABAD_FAQ_SCHEMA] : undefined}
       />
       {/* Hero */}
       <section className="bg-primary text-white py-20 relative overflow-hidden">
@@ -159,9 +212,18 @@ export default function RegionPage() {
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
                 <h2 className="text-2xl font-bold text-primary mb-6">Popular Subjects</h2>
                 <div className="flex flex-wrap gap-2">
-                  {data.subjects.map((s) => (
-                    <span key={s} className="bg-primary/8 text-primary px-4 py-2 rounded-xl text-sm font-medium">{s}</span>
-                  ))}
+                  {data.subjects.map((s) => {
+                    const slugMap: Record<string, string> = {
+                      Mathematics: "mathematics", Physics: "physics", Chemistry: "chemistry",
+                      Biology: "biology", English: "english", Economics: "economics",
+                    };
+                    const slug = slugMap[s];
+                    return slug ? (
+                      <Link key={s} href={`/subjects/${slug}`} className="bg-primary/8 text-primary px-4 py-2 rounded-xl text-sm font-medium hover:bg-primary/15 transition-colors">{s}</Link>
+                    ) : (
+                      <span key={s} className="bg-primary/8 text-primary px-4 py-2 rounded-xl text-sm font-medium">{s}</span>
+                    );
+                  })}
                 </div>
               </motion.div>
 
@@ -177,6 +239,85 @@ export default function RegionPage() {
                   ))}
                 </div>
               </motion.div>
+
+              {/* Islamabad-specific sections */}
+              {region === "pakistan" && data.islamabadAreas && (
+                <>
+                  {/* Areas served in Islamabad */}
+                  <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={3}>
+                    <h2 className="text-2xl font-bold text-primary mb-2">Home Tutoring in Islamabad — Areas We Serve</h2>
+                    <p className="text-gray-500 text-sm mb-5">We send qualified home tutors directly to your door across all major Islamabad sectors. <Link href="/tutors" className="text-primary underline underline-offset-2 hover:text-primary/80">Browse tutors available in Islamabad →</Link></p>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {data.islamabadAreas.map((area) => (
+                        <div key={area} className="flex items-center gap-2 bg-gray-50 rounded-xl px-4 py-3">
+                          <MapPin className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                          <span className="text-sm font-medium text-gray-700">{area}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+
+                  {/* Islamabad schools */}
+                  {data.islamabadSchools && (
+                    <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4}>
+                      <h2 className="text-2xl font-bold text-primary mb-2">Islamabad Schools We Support</h2>
+                      <p className="text-gray-500 text-sm mb-5">Our tutors are familiar with the syllabi and assessment styles of Islamabad's leading schools and colleges.</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {data.islamabadSchools.map((school) => (
+                          <div key={school} className="flex items-center gap-2 bg-gray-50 rounded-xl px-4 py-3">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                            <span className="text-sm font-medium text-gray-700">{school}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {/* Islamabad FAQ */}
+                  <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5}>
+                    <h2 className="text-2xl font-bold text-primary mb-6">Islamabad Tutoring — Frequently Asked Questions</h2>
+                    <div className="space-y-4">
+                      {[
+                        {
+                          q: "Which areas of Islamabad do you offer home tutoring in?",
+                          a: "We cover all major Islamabad sectors including F-6, F-7, F-8, F-10, F-11, G-9, G-10, G-11, E-7, I-8, I-9, DHA Phase 1 & 2, Bahria Town, and Margalla Town. Online tutoring is available to all Islamabad students regardless of sector.",
+                        },
+                        {
+                          q: "Do you offer MDCAT preparation tutoring for Islamabad students?",
+                          a: "Yes. We have MDCAT specialist tutors based in Islamabad who cover the full PMC syllabus — Biology, Chemistry, Physics, and English. Our tutors are familiar with Islamabad test centre schedules and PMC registration timelines.",
+                        },
+                        {
+                          q: "What are typical home tutor rates in Islamabad?",
+                          a: "Home tutor rates in Islamabad range from PKR 3,000 to PKR 8,000 per session depending on the subject, level (Matric, O Level, A Level), and tutor experience. Your first trial session is completely free — no commitment required.",
+                        },
+                        {
+                          q: "Can I get an O Level or A Level tutor in Islamabad?",
+                          a: (
+                            <>
+                              Yes. We have Cambridge-certified{" "}
+                              <Link href="/subjects/mathematics" className="text-primary underline underline-offset-2 hover:text-primary/80">Mathematics</Link>,{" "}
+                              <Link href="/subjects/physics" className="text-primary underline underline-offset-2 hover:text-primary/80">Physics</Link>,{" "}
+                              <Link href="/subjects/chemistry" className="text-primary underline underline-offset-2 hover:text-primary/80">Chemistry</Link>,{" "}
+                              <Link href="/subjects/biology" className="text-primary underline underline-offset-2 hover:text-primary/80">Biology</Link>, and{" "}
+                              <Link href="/subjects/economics" className="text-primary underline underline-offset-2 hover:text-primary/80">Economics</Link>{" "}
+                              tutors available for home sessions across all Islamabad sectors.
+                            </>
+                          ),
+                        },
+                        {
+                          q: "Which Islamabad schools do your tutors specialise in?",
+                          a: "Our Islamabad tutors regularly support students from Roots Millennium Schools, Beaconhouse, The City School, Froebel's International, Headstart School, Army Public School (APS), FG Public Schools, Fazaia Inter College, and Islamabad Model Colleges.",
+                        },
+                      ].map(({ q, a }) => (
+                        <div key={q} className="bg-gray-50 rounded-xl px-5 py-4">
+                          <p className="font-semibold text-gray-900 mb-1.5">{q}</p>
+                          <p className="text-sm text-gray-600 leading-relaxed">{a}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                </>
+              )}
             </div>
 
             {/* Sidebar */}
@@ -187,10 +328,10 @@ export default function RegionPage() {
 
                 <div className="space-y-3 mb-6">
                   {data.cities.slice(0, 5).map((city) => (
-                    <div key={city} className="flex items-center gap-2 text-sm text-white/80">
+                    <Link key={city} href={`/tutors?country=${encodeURIComponent(data.name)}`} className="flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors">
                       <MapPin className="w-4 h-4 text-accent" />
                       {city}
-                    </div>
+                    </Link>
                   ))}
                 </div>
 
