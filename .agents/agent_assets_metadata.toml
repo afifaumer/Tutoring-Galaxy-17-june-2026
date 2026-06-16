@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Kiz5DVASwLDhNuK-Kkeh0"
+uri = "file://attached_assets/hero-pakistan.png"
+type = "image"
+title = "Pakistan tutoring hero"
+
+[[generated]]
+id = "AEkExRBYZfIA9IZaCEx7o"
+uri = "file://attached_assets/hero-uae.png"
+type = "image"
+title = "UAE tutoring hero"
+
+[[generated]]
+id = "CWwrVdk9pEWXR7LbIMMhi"
+uri = "file://attached_assets/hero-uk.png"
+type = "image"
+title = "UK tutoring hero"
+
+[[generated]]
+id = "hDcB5k1D8pg3bo5UZiBUg"
+uri = "file://attached_assets/hero-australia.png"
+type = "image"
+title = "Australia tutoring hero"

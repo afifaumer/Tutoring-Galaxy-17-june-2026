@@ -1,8 +1,13 @@
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, MessageCircle, MapPin, Facebook, Instagram } from "lucide-react";
 import { Link, useParams } from "wouter";
+import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
+import RegionHero from "@/components/RegionHero";
+import heroPakistan from "@assets/hero-pakistan.png";
+import heroUAE from "@assets/hero-uae.png";
+import heroUK from "@assets/hero-uk.png";
+import heroAustralia from "@assets/hero-australia.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
@@ -19,13 +24,15 @@ const REGION_DATA: Record<string, {
   features: string[];
   subjects: string[];
   color: string;
+  syllabusTags: string[];
+  heroImage: string;
   islamabadAreas?: string[];
   islamabadSchools?: string[];
 }> = {
   pakistan: {
     name: "Pakistan",
     flag: "🇵🇰",
-    hero: "Expert tutors across all major cities in Pakistan",
+    hero: "Expert home tutors in Islamabad, Lahore & Karachi — O Level, A Level, Matric, MDCAT and more",
     tagline: "Home & Online Tutoring — Pakistan's #1 AI-Powered Learning Platform",
     curricula: ["Matric", "FSc Pre-Engineering", "FSc Pre-Medical", "O-Level", "A-Level", "GED", "MDCAT Preparation", "ECAT Preparation"],
     cities: ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Peshawar", "Faisalabad", "Quetta", "Multan"],
@@ -38,6 +45,8 @@ const REGION_DATA: Record<string, {
     ],
     subjects: ["Mathematics", "Physics", "Chemistry", "Biology", "English", "Urdu", "Economics", "Accounting", "Computer Science"],
     color: "emerald",
+    syllabusTags: ["O-Level", "A-Level", "Matric", "FSc", "MDCAT", "ECAT", "Federal Board"],
+    heroImage: heroPakistan,
     islamabadAreas: [
       "F-6", "F-7", "F-8", "F-10", "F-11",
       "G-9", "G-10", "G-11",
@@ -60,7 +69,7 @@ const REGION_DATA: Record<string, {
   uae: {
     name: "UAE",
     flag: "🇦🇪",
-    hero: "Expert tutors across Dubai, Abu Dhabi & beyond",
+    hero: "Premium tutors across Dubai, Abu Dhabi & all Emirates — IGCSE, IB, A Level and British Curriculum specialists",
     tagline: "Premium Home & Online Tutoring Across the UAE",
     curricula: ["British Curriculum", "American Curriculum", "IB (International Baccalaureate)", "Indian Curriculum (CBSE)", "UAE Ministry Curriculum"],
     cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah"],
@@ -73,11 +82,13 @@ const REGION_DATA: Record<string, {
     ],
     subjects: ["Mathematics", "Sciences", "English Literature", "History", "Economics", "Business Studies", "ICT"],
     color: "red",
+    syllabusTags: ["IGCSE", "IB", "A-Level", "O-Level", "British Curriculum", "American Curriculum"],
+    heroImage: heroUAE,
   },
   uk: {
     name: "United Kingdom",
     flag: "🇬🇧",
-    hero: "GCSE & A-Level tutoring specialists across the UK",
+    hero: "GCSE & A Level specialists for London, Manchester, Birmingham and beyond — Russell Group university guidance included",
     tagline: "Online Tutoring for UK Students — GCSE, A-Level & Beyond",
     curricula: ["GCSE", "A-Level", "Scottish Highers", "IGCSE"],
     cities: ["London", "Manchester", "Birmingham", "Leeds", "Edinburgh", "Glasgow"],
@@ -90,11 +101,13 @@ const REGION_DATA: Record<string, {
     ],
     subjects: ["Mathematics", "Further Maths", "Physics", "Chemistry", "Biology", "English Literature", "Economics", "History"],
     color: "blue",
+    syllabusTags: ["GCSE", "A-Level", "IGCSE", "Scottish Highers", "11+", "13+"],
+    heroImage: heroUK,
   },
   australia: {
     name: "Australia",
     flag: "🇦🇺",
-    hero: "HSC & VCE tutoring specialists across Australia",
+    hero: "HSC & VCE Band 6 specialists across Sydney, Melbourne, Brisbane and all Australian states",
     tagline: "Expert Online Tutoring for Australian Students",
     curricula: ["HSC (NSW)", "VCE (Victoria)", "WACE (Western Australia)", "QCE (Queensland)", "SACE (South Australia)"],
     cities: ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"],
@@ -107,6 +120,8 @@ const REGION_DATA: Record<string, {
     ],
     subjects: ["Mathematics Advanced", "Mathematics Extension", "Physics", "Chemistry", "Biology", "English Advanced", "Economics", "Legal Studies"],
     color: "yellow",
+    syllabusTags: ["HSC", "VCE", "WACE", "QCE", "SACE", "NAPLAN", "ATAR"],
+    heroImage: heroAustralia,
   },
 };
 
@@ -165,29 +180,15 @@ export default function RegionPage() {
         canonical={`/regions/${region}`}
         schema={region === "pakistan" ? [ISLAMABAD_FAQ_SCHEMA] : undefined}
       />
-      {/* Hero */}
-      <section className="bg-primary text-white py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 25px 25px, white 2%, transparent 0%)", backgroundSize: "80px 80px" }} />
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div initial="hidden" animate="visible" className="max-w-3xl">
-            <motion.div variants={fadeUp} className="flex items-center gap-3 mb-6">
-              <span className="text-5xl">{data.flag}</span>
-              <span className="bg-white/10 border border-white/20 px-4 py-2 rounded-full text-sm font-medium">{data.name}</span>
-            </motion.div>
-            <motion.h1 custom={1} variants={fadeUp} className="text-4xl md:text-5xl font-bold mb-4">{data.tagline}</motion.h1>
-            <motion.p custom={2} variants={fadeUp} className="text-xl text-white/75 mb-10">{data.hero}</motion.p>
-            <motion.div custom={3} variants={fadeUp} className="flex flex-col sm:flex-row gap-4">
-              <Button asChild size="lg" className="bg-accent text-primary hover:bg-accent/90 font-bold rounded-full h-13 px-10">
-                <Link href="/assessment">Start AI Assessment <ArrowRight className="ml-2 w-5 h-5" /></Link>
-              </Button>
-              <a href="https://wa.me/923340917037" target="_blank" rel="noreferrer"
-                className="flex items-center justify-center gap-2 border border-white/30 text-white rounded-full h-13 px-10 text-base font-semibold hover:bg-white/10 transition-colors">
-                <MessageCircle className="w-5 h-5" /> Chat on WhatsApp
-              </a>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+      <RegionHero
+        flag={data.flag}
+        regionName={data.name}
+        tagline={data.tagline}
+        subtitle={data.hero}
+        syllabusTags={data.syllabusTags}
+        heroImage={data.heroImage}
+        whatsappMessage={`Hi, I'm looking for a home tutor in ${data.name}.`}
+      />
 
       {/* Content */}
       <section className="py-20 bg-white">
