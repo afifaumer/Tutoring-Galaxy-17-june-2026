@@ -11,14 +11,23 @@ const fadeUp = {
 };
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "", message: "" });
+  const [form, setForm] = useState({ name: "", grade: "", subject: "", whatsapp: "" });
   const [submitted, setSubmitted] = useState(false);
   const mutation = useSubmitLead();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     mutation.mutate(
-      { data: { ...form, source: "contact-form" } },
+      {
+        data: {
+          name: form.name,
+          email: "",
+          phone: form.whatsapp,
+          country: "",
+          source: "contact-form",
+          message: `Subject: ${form.subject} | Grade: ${form.grade}`,
+        },
+      },
       { onSuccess: () => setSubmitted(true) }
     );
   };
@@ -126,36 +135,31 @@ export default function Contact() {
                         placeholder="Ahmed Raza" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Email Address *</label>
-                      <input required type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-                        placeholder="ahmed@email.com" />
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Grade / Level *</label>
+                      <select required value={form.grade} onChange={e => setForm(f => ({ ...f, grade: e.target.value }))}
+                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <option value="">Select Grade</option>
+                        {["Grade 5–7", "Grade 8–10", "O-Level / GCSE", "A-Level / FSc", "MDCAT / ECAT", "University", "Other"].map(g => <option key={g}>{g}</option>)}
+                      </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Phone Number</label>
-                      <input value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Subject *</label>
+                      <select required value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
+                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <option value="">Select Subject</option>
+                        {["Mathematics", "Physics", "Chemistry", "Biology", "English", "Urdu", "Economics", "Computer Science", "MDCAT Preparation", "ECAT Preparation", "Other"].map(s => <option key={s}>{s}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1.5">WhatsApp Number *</label>
+                      <input required value={form.whatsapp} onChange={e => setForm(f => ({ ...f, whatsapp: e.target.value }))}
                         className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
                         placeholder="+92 3XX XXXXXXX" />
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1.5">Country</label>
-                      <select value={form.country} onChange={e => setForm(f => ({ ...f, country: e.target.value }))}
-                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary/20">
-                        <option value="">Select Country</option>
-                        {["Pakistan", "UAE", "UK", "Australia", "Other"].map(c => <option key={c}>{c}</option>)}
-                      </select>
-                    </div>
                   </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Message</label>
-                    <textarea value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                      rows={4}
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
-                      placeholder="Tell us about your tutoring needs..." />
-                  </div>
-                  <Button type="submit" disabled={mutation.isPending}
+                  <Button type="submit" disabled={mutation.isPending || !form.name || !form.grade || !form.subject || !form.whatsapp}
                     className="w-full bg-primary text-white hover:bg-primary/90 rounded-xl h-12 font-bold text-base">
-                    {mutation.isPending ? "Sending..." : "Send Message"}
+                    {mutation.isPending ? "Sending..." : "Request a Free Trial"}
                   </Button>
                   <p className="text-center text-xs text-muted-foreground">Or reach us instantly on WhatsApp at +92 334 091 7037</p>
                 </motion.form>

@@ -11,8 +11,10 @@ import {
 import { useGetFeaturedTutors, useGetLeaderboard, useGetPlatformStats } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useBooking } from "@/contexts/BookingContext";
-import heroStudent from "@assets/ChatGPT_Image_Jun_9,_2026,_06_53_35_PM_1781014620404.png";
+import heroStudent from "@assets/hero-student.webp";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
+import TestimonialCard from "@/components/TestimonialCard";
+import { Helmet } from "react-helmet-async";
 import {
   RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
   ResponsiveContainer, PieChart, Pie, Cell
@@ -231,6 +233,9 @@ export default function Home() {
         canonical="/"
         schema={HOME_SCHEMA}
       />
+      <Helmet>
+        <link rel="preload" as="image" href={heroStudent} />
+      </Helmet>
       {/* ─── HERO ─── */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground pt-16 pb-24 md:pt-24 md:pb-36">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "radial-gradient(circle at 25px 25px, white 2%, transparent 0%), radial-gradient(circle at 75px 75px, white 2%, transparent 0%)", backgroundSize: "100px 100px" }} />
@@ -249,23 +254,26 @@ export default function Home() {
               </motion.div>
 
               <motion.h1 custom={1} variants={fadeUp} className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] text-white">
-                Premium Home &amp; Online Tutoring That Delivers{" "}
-                <span className="text-accent">Real Results</span>
+                Expert Tutors. Proven Methods.{" "}
+                <span className="text-accent">Real Results.</span>
               </motion.h1>
 
               <motion.p custom={2} variants={fadeUp} className="text-lg text-white/75 max-w-xl leading-relaxed">
-                Expert tutors. Personalized learning. Proven results. From primary to university level, we help students across 4 countries achieve academic excellence.
+                Top-rated home &amp; online tutors for O Level, A Level, IGCSE, IB &amp; MDCAT. First trial class is <strong className="text-white">FREE</strong> — no commitment required.
               </motion.p>
 
               <motion.div custom={3} variants={fadeUp} className="flex flex-col sm:flex-row gap-4">
-                <Button asChild size="lg" className="bg-accent text-primary hover:bg-accent/90 font-bold rounded-full h-13 px-8 text-base shadow-lg shadow-accent/25">
-                  <Link href="/assessment">
-                    Start Star Finder AI Assessment <ArrowRight className="ml-2 w-5 h-5" />
-                  </Link>
+                <Button size="lg" onClick={() => openBooking({})} className="bg-accent text-primary hover:bg-accent/90 font-bold rounded-full h-13 px-8 text-base shadow-lg shadow-accent/25">
+                  Book a Free Trial <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
-                <Button size="lg" variant="outline" onClick={() => openBooking({})} className="border-white/30 text-white hover:bg-white/10 rounded-full h-13 px-8 text-base bg-transparent">
-                  Book Free Trial Class
-                </Button>
+                <a
+                  href="https://wa.me/923340917037?text=Hi!%20I%27d%20like%20to%20book%20a%20free%20tutoring%20trial."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 border border-white/30 text-white hover:bg-white/10 rounded-full h-13 px-8 text-base font-semibold bg-transparent transition-colors"
+                >
+                  <MessageCircle className="w-5 h-5" /> WhatsApp Us
+                </a>
               </motion.div>
 
               <motion.div custom={4} variants={fadeUp} className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-white/10">
@@ -299,7 +307,7 @@ export default function Home() {
               className="relative lg:ml-auto"
             >
               <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border border-white/10 max-w-[460px] mx-auto">
-                <img src={heroStudent} alt="Student achieving success" className="w-full h-auto object-cover" />
+                <img src={heroStudent} alt="Student achieving success" className="w-full h-auto object-cover" loading="eager" fetchPriority="high" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent" />
               </div>
 
@@ -344,6 +352,24 @@ export default function Home() {
                 </div>
               </motion.div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── TRUST BADGES ─── */}
+      <section className="bg-white border-b border-gray-100">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
+            {[
+              { value: "3,500+", label: "Verified Tutors" },
+              { value: "10,000+", label: "Students Assisted" },
+              { value: "🇵🇰 🇦🇪 🇬🇧 🇦🇺", label: "Pakistan · UAE · UK · Australia" },
+            ].map((badge) => (
+              <div key={badge.label} className="flex items-center gap-3 px-8 py-4 text-center sm:text-left">
+                <span className="text-2xl font-bold text-primary">{badge.value}</span>
+                <span className="text-sm text-muted-foreground font-medium">{badge.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -776,6 +802,9 @@ export default function Home() {
 
       {/* ─── TESTIMONIALS CAROUSEL ─── */}
       <TestimonialsCarousel />
+
+      {/* ─── TESTIMONIAL CARDS ─── */}
+      <TestimonialCard />
 
       {/* ─── CTA BANNER ─── */}
       <section className="py-20 bg-primary relative overflow-hidden">

@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppBubble from "@/components/WhatsAppBubble";
+import MobileBottomBar from "@/components/MobileBottomBar";
 
 const PAGE_TITLES: Record<string, string> = {
   "/": "Tutoring Galaxy — Premium Home & Online Tutoring | Pakistan, UAE, UK, Australia",
@@ -52,11 +53,12 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background selection:bg-primary selection:text-white">
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 pb-16 lg:pb-0">
         {children}
       </main>
       <Footer />
       <WhatsAppBubble />
+      <MobileBottomBar />
     </div>
   );
 }
