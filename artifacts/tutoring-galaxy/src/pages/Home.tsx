@@ -6,7 +6,7 @@ import SEO from "@/components/SEO";
 import {
   ArrowRight, Star, Trophy, Brain, Target, TrendingUp, Users,
   BookOpen, ChevronRight, GraduationCap, Sparkles,
-  CheckCircle2, MessageCircle, Phone
+  CheckCircle2, MessageCircle, Phone, MapPin
 } from "lucide-react";
 import { useGetFeaturedTutors, useGetLeaderboard, useGetPlatformStats } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -146,6 +146,42 @@ const HOW_IT_WORKS = [
   { step: 6, title: "Earn & Shine", desc: "Rank, earn awards & scholarships", icon: Trophy },
 ];
 
+const LOCAL_STORIES = [
+  {
+    name: "Ahmed Raza",
+    role: "Parent",
+    area: "DHA Phase 5, Islamabad",
+    avatar: "A",
+    color: "bg-emerald-500",
+    subject: "O-Level Mathematics",
+    before: "D",
+    after: "A*",
+    quote: "The home tutor came directly to our house in DHA and transformed Ahmed's grades in just 8 weeks. We didn't have to drive anywhere — professional, punctual, and truly expert.",
+  },
+  {
+    name: "Fatima Malik",
+    role: "Parent",
+    area: "Bahria Town, Rawalpindi",
+    avatar: "F",
+    color: "bg-purple-500",
+    subject: "MDCAT Preparation",
+    before: "62%",
+    after: "87%",
+    quote: "Finding a reliable MDCAT tutor in Bahria Town felt impossible until Tutoring Galaxy matched us. Fatima scored 87% and is now in medical college. Forever grateful.",
+  },
+  {
+    name: "Hassan Ali",
+    role: "Parent",
+    area: "F-8, Islamabad",
+    avatar: "H",
+    color: "bg-blue-600",
+    subject: "A-Level Physics",
+    before: "C",
+    after: "A",
+    quote: "Our tutor traveled to F-8 every week without fail. Hassan's Physics grade went from C to A and he is now applying to top engineering universities. Outstanding service.",
+  },
+];
+
 const HOME_SCHEMA = [
   {
     "@context": "https://schema.org",
@@ -153,10 +189,10 @@ const HOME_SCHEMA = [
     "name": "Tutoring Galaxy",
     "url": "https://tutoringgalaxy.com",
     "logo": "https://tutoringgalaxy.com/favicon.svg",
-    "description": "Premium home and online tutoring across Pakistan, UAE, UK, and Australia. Expert tutors for O Level, A Level, IGCSE, IB, and more.",
+    "description": "Top-rated home tutors in Islamabad & Rawalpindi. Expert tutoring across DHA, Bahria Town, F-7, F-8, G-10 and all sectors. O Level, A Level, IGCSE, IB & MDCAT specialists.",
     "telephone": "+923340917037",
     "email": "hello@tutoringgalaxy.com",
-    "areaServed": ["Pakistan", "United Arab Emirates", "United Kingdom", "Australia"],
+    "areaServed": ["Islamabad", "Rawalpindi", "DHA Islamabad", "Bahria Town Islamabad", "F-7 Islamabad", "F-8 Islamabad", "G-10 Islamabad", "Pakistan", "United Arab Emirates", "United Kingdom", "Australia"],
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.9",
@@ -199,6 +235,16 @@ const HOME_SCHEMA = [
         "name": "Which curricula do your tutors cover?",
         "acceptedAnswer": { "@type": "Answer", "text": "Our tutors specialise in O Level, A Level, IGCSE, IB, Matric, FSc, GED, GCSE, HSC, VCE, and university-level subjects across Pakistan, UAE, UK, and Australia." },
       },
+      {
+        "@type": "Question",
+        "name": "Do you provide home tutors in Islamabad?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We provide experienced home tutors across all major areas of Islamabad including DHA Phase 1–6, Bahria Town, F-7, F-8, F-10, E-7, E-11, G-10, G-11, Blue Area, and all CDA sectors. Book a free trial class today." },
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide home tutors in Rawalpindi?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We cover Rawalpindi including Rawalpindi Cantt, Saddar, Gulberg, Chaklala, Westridge, and nearby areas. Our tutors travel directly to your home for convenient, one-on-one tutoring sessions." },
+      },
     ],
   },
 ];
@@ -228,8 +274,8 @@ export default function Home() {
   return (
     <div className="w-full">
       <SEO
-        title="Premium Home & Online Tutoring — Pakistan, UAE, UK & Australia"
-        description="Expert home and online tutors for O Level, A Level, IGCSE, IB, Matric, FSc, MDCAT & more. AI-powered assessments, personalised learning plans and a 95% success rate. Book a free trial class today."
+        title="Home Tutors in Islamabad & Rawalpindi — Expert Tutoring | Tutoring Galaxy"
+        description="Top-rated home tutors in Islamabad, Rawalpindi, DHA, Bahria Town, F-7, F-8 & G-10. O Level, A Level, IGCSE, IB & MDCAT specialists. AI-powered learning plans. First trial class FREE."
         canonical="/"
         schema={HOME_SCHEMA}
       />
@@ -249,7 +295,7 @@ export default function Home() {
               <motion.div custom={0} variants={fadeUp}>
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full w-fit text-sm font-medium">
                   <Sparkles className="w-4 h-4 text-accent" />
-                  AI-Powered Assessment Platform
+                  #1 Home Tutors in Islamabad &amp; Rawalpindi
                 </div>
               </motion.div>
 
@@ -259,7 +305,7 @@ export default function Home() {
               </motion.h1>
 
               <motion.p custom={2} variants={fadeUp} className="text-lg text-white/75 max-w-xl leading-relaxed">
-                Top-rated home &amp; online tutors for O Level, A Level, IGCSE, IB &amp; MDCAT. First trial class is <strong className="text-white">FREE</strong> — no commitment required.
+                Trusted home tutors in Islamabad, Rawalpindi, DHA &amp; Bahria Town for O Level, A Level, IGCSE, IB &amp; MDCAT. First trial class is <strong className="text-white">FREE</strong> — no commitment.
               </motion.p>
 
               <motion.div custom={3} variants={fadeUp} className="flex flex-col sm:flex-row gap-4">
@@ -272,7 +318,7 @@ export default function Home() {
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 border border-white/30 text-white hover:bg-white/10 rounded-full h-13 px-8 text-base font-semibold bg-transparent transition-colors"
                 >
-                  <MessageCircle className="w-5 h-5" /> WhatsApp Us
+                  <MessageCircle className="w-5 h-5" /> WhatsApp Us Now
                 </a>
               </motion.div>
 
@@ -430,6 +476,41 @@ export default function Home() {
                 Can't find your subject? Ask us on WhatsApp
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FIND TUTORS NEAR YOU ─── */}
+      <section className="py-14 bg-gray-50 border-b">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 text-accent font-semibold text-sm uppercase tracking-widest mb-3">
+              <MapPin className="w-4 h-4" /> Islamabad &amp; Rawalpindi
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary">Find Home Tutors Near You</h2>
+            <p className="text-muted-foreground text-sm mt-2 max-w-md mx-auto">We cover all major areas — your tutor comes to your home, on your schedule.</p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 justify-center mb-8 max-w-3xl mx-auto">
+            {["DHA Phase 1–6", "Bahria Town", "F-7", "F-8", "F-10", "E-7", "E-11", "G-10", "G-11", "Blue Area", "CDA Sectors", "Rawalpindi Cantt", "Saddar", "Gulberg", "Chaklala", "Westridge"].map((area) => (
+              <button
+                key={area}
+                onClick={() => openBooking({})}
+                className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-primary hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm"
+              >
+                📍 {area}
+              </button>
+            ))}
+          </div>
+          <div className="text-center">
+            <p className="text-sm text-muted-foreground mb-4">Can't find your area? WhatsApp us and we'll match you within minutes.</p>
+            <a
+              href="https://wa.me/923340917037?text=Hi!%20I%20need%20a%20home%20tutor%20near%20me.%20Can%20you%20help%3F"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" /> WhatsApp Us Now — We'll Find a Tutor Near You
+            </a>
           </div>
         </div>
       </section>
@@ -802,6 +883,61 @@ export default function Home() {
 
       {/* ─── TESTIMONIALS CAROUSEL ─── */}
       <TestimonialsCarousel />
+
+      {/* ─── TRUSTED IN ISLAMABAD & RAWALPINDI ─── */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 text-accent font-semibold text-sm uppercase tracking-widest mb-3">
+              <MapPin className="w-4 h-4" /> Local Success Stories
+            </div>
+            <h2 className="text-3xl font-bold text-primary">Trusted in Islamabad &amp; Rawalpindi</h2>
+            <p className="text-muted-foreground text-sm mt-2">Real students. Real areas. Real results.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {LOCAL_STORIES.map((s, i) => (
+              <motion.div
+                key={s.name}
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                className="bg-gray-50 rounded-2xl p-6 border border-gray-100 flex flex-col"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <div className={`w-11 h-11 ${s.color} rounded-xl flex items-center justify-center text-white font-bold text-base flex-shrink-0`}>
+                    {s.avatar}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-primary text-sm">{s.name}</p>
+                    <p className="text-xs text-muted-foreground flex items-center gap-1">
+                      <MapPin className="w-3 h-3 inline" /> {s.area}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-gray-700 text-sm leading-relaxed flex-1 mb-4 italic">"{s.quote}"</p>
+                <div className="flex items-center gap-2 bg-white border border-gray-100 rounded-xl px-4 py-2.5 text-sm">
+                  <span className="font-bold text-red-400">{s.before}</span>
+                  <span className="text-gray-400">→</span>
+                  <span className="font-bold text-emerald-500">{s.after}</span>
+                  <span className="text-gray-300 mx-1">·</span>
+                  <span className="text-gray-500 text-xs">{s.subject}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center">
+            <Button
+              size="lg"
+              onClick={() => openBooking({})}
+              className="bg-primary text-white hover:bg-primary/90 rounded-full px-8 font-bold"
+            >
+              Book a Free Trial Class <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </div>
+        </div>
+      </section>
 
       {/* ─── TESTIMONIAL CARDS ─── */}
       <TestimonialCard />

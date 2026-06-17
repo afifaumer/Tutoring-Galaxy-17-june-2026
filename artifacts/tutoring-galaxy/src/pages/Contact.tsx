@@ -159,8 +159,12 @@ export default function Contact() {
                   </div>
                   <Button type="submit" disabled={mutation.isPending || !form.name || !form.grade || !form.subject || !form.whatsapp}
                     className="w-full bg-primary text-white hover:bg-primary/90 rounded-xl h-12 font-bold text-base">
-                    {mutation.isPending ? "Sending..." : "Request a Free Trial"}
+                    {mutation.isPending ? "Sending..." : "Book Free Trial Class"}
                   </Button>
+                  <div className="flex items-center justify-center gap-2 text-emerald-600 text-xs font-medium">
+                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse inline-block" />
+                    We reply within 10–15 minutes via WhatsApp
+                  </div>
                   <p className="text-center text-xs text-muted-foreground">Or reach us instantly on WhatsApp at +92 334 091 7037</p>
                 </motion.form>
               )}
